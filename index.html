@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WARZONE — Streetwear With Purpose</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0D0D0D;
+  --ink2:#161616;
+  --ink3:#202020;
+  --plum:#2D1B3D;
+  --plumMid:#3D2655;
+  --violet:#7B4FA6;
+  --violetLight:#9D6FCA;
+  --gold:#C9A84C;
+  --goldLight:#E8C97A;
+  --slate:#8A9BB0;
+  --ash:#B8BFC8;
+  --fog:#E8EAF0;
+  --white:#F7F6F4;
+  --border:#252525;
+  --borderLight:#2E2E2E;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);line-height:1.6;overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+
+/* ── ANNOUNCE ── */
+.announce{background:linear-gradient(90deg,var(--plum),var(--violet),var(--plum));background-size:200% 100%;animation:shimmer 4s linear infinite;text-align:center;padding:10px 20px;font-size:12px;letter-spacing:1.5px;color:rgba(255,255,255,.9);font-weight:500;}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.announce span{color:var(--goldLight);font-weight:700;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:500;background:rgba(13,13,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 56px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;background:linear-gradient(135deg,var(--white),var(--ash));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ash);font-weight:500;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--violet);transition:width .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex;gap:18px;align-items:center;}
+.nav-ico{font-size:17px;cursor:pointer;color:var(--ash);transition:color .2s;}
+.nav-ico:hover{color:var(--violet);}
+.nav-bag{background:linear-gradient(135deg,var(--violet),var(--plumMid));color:#fff;border:none;padding:9px 22px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-weight:600;clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:94vh;overflow:hidden;}
+.hero-left{background:linear-gradient(160deg,var(--plum) 0%,var(--ink) 70%);display:flex;flex-direction:column;justify-content:center;padding:80px 64px;position:relative;overflow:hidden;}
+.hero-left::before{content:'WARZONE';font-family:'Bebas Neue',sans-serif;font-size:220px;color:rgba(255,255,255,.02);position:absolute;bottom:-30px;left:-20px;letter-spacing:-5px;line-height:1;pointer-events:none;white-space:nowrap;}
+.hero-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--violet);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.hero-tag::before{content:'';display:inline-block;width:28px;height:1px;background:var(--violet);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:82px;line-height:.92;color:var(--white);margin-bottom:8px;letter-spacing:2px;position:relative;z-index:1;}
+.hero h1 .accent{background:linear-gradient(135deg,var(--gold),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{font-size:15px;color:var(--ash);line-height:1.8;max-width:360px;margin:24px 0 36px;position:relative;z-index:1;}
+.hero-ctas{display:flex;gap:14px;position:relative;z-index:1;}
+.btn-primary{background:linear-gradient(135deg,var(--violet),var(--plumMid));color:#fff;border:none;padding:15px 34px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-weight:700;clip-path:polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);transition:opacity .2s;}
+.btn-primary:hover{opacity:.85;}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.25);padding:15px 34px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all .2s;}
+.btn-outline:hover{border-color:var(--violet);color:var(--violet);}
+.hero-stats{display:flex;gap:36px;margin-top:56px;padding-top:36px;border-top:1px solid var(--border);position:relative;z-index:1;}
+.hstat .num{font-family:'Bebas Neue',sans-serif;font-size:36px;background:linear-gradient(135deg,var(--gold),var(--violetLight));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hstat .lbl{font-size:11px;color:var(--slate);letter-spacing:.5px;margin-top:2px;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.1);}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--plum) 0%,transparent 30%),linear-gradient(to top,var(--ink) 0%,transparent 35%);}
+.hero-float{position:absolute;bottom:40px;right:40px;z-index:10;background:rgba(13,13,13,.8);backdrop-filter:blur(16px);border:1px solid rgba(123,79,166,.4);padding:18px 22px;min-width:200px;}
+.hero-float .hf-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--violet);font-weight:700;margin-bottom:6px;}
+.hero-float strong{display:block;font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.hero-float span{font-size:13px;color:var(--gold);}
+
+/* ── TRUST BAR ── */
+.trust{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;justify-content:center;gap:56px;padding:18px 56px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ash);letter-spacing:.3px;}
+.trust-icon{font-size:15px;}
+.trust-item b{color:var(--white);}
+
+/* ── SECTION SHARED ── */
+.sec-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);font-weight:600;margin-bottom:12px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--white);letter-spacing:1px;line-height:1.05;margin-bottom:10px;}
+.sec-sub{font-size:14px;color:var(--slate);max-width:480px;line-height:1.8;}
+section{padding:88px 64px;}
+
+/* ── CATEGORIES ── */
+.cat-section{background:var(--ink);padding:80px 64px 0;}
+.cat-section .sec-title{text-align:center;}
+.cat-section .sec-eyebrow{text-align:center;}
+.cat-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3px;margin-top:48px;}
+.cat-card{position:relative;overflow:hidden;cursor:pointer;}
+.cat-card .cat-img{overflow:hidden;}
+.cat-card:first-child .cat-img{height:520px;}
+.cat-card:not(:first-child) .cat-img{height:260px;}
+.cat-card img{transition:transform .6s ease;filter:brightness(.75);}
+.cat-card:hover img{transform:scale(1.07);filter:brightness(.55);}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.85) 0%,rgba(45,27,61,.3) 50%,transparent 100%);}
+.cat-label{position:absolute;bottom:0;left:0;right:0;padding:24px 22px;}
+.cat-label h3{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--white);letter-spacing:1px;margin-bottom:6px;}
+.cat-label a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--violetLight);font-weight:600;border-bottom:1px solid var(--violet);padding-bottom:2px;transition:color .2s;}
+.cat-card:hover .cat-label a{color:var(--gold);}
+.cat-grid .cat-card:first-child .cat-label h3{font-size:36px;}
+
+/* ── NEW ARRIVALS ── */
+.arrivals{background:var(--ink2);}
+.arrivals-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;}
+.view-all{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--violet);font-weight:600;border-bottom:1px solid var(--violet);padding-bottom:2px;transition:color .2s;}
+.view-all:hover{color:var(--gold);border-color:var(--gold);}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.prod-card{background:var(--ink3);cursor:pointer;position:relative;}
+.prod-card:hover .prod-img img{transform:scale(1.06);}
+.prod-img{aspect-ratio:.75;overflow:hidden;position:relative;}
+.prod-img img{transition:transform .5s ease;filter:brightness(.85);}
+.prod-badge{position:absolute;top:14px;left:14px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;}
+.badge-new{background:var(--violet);color:#fff;}
+.badge-hot{background:var(--gold);color:var(--ink);}
+.badge-low{background:#E85A4F;color:#fff;}
+.prod-info{padding:18px 16px 20px;}
+.prod-info h4{font-size:14px;color:var(--white);font-weight:600;margin-bottom:8px;line-height:1.3;}
+.prod-sizes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.sz{font-size:9px;letter-spacing:.5px;border:1px solid var(--border);padding:4px 8px;color:var(--slate);transition:all .2s;cursor:pointer;}
+.sz:hover{border-color:var(--violet);color:var(--violet);}
+.prod-footer{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-size:16px;font-weight:700;color:var(--white);}
+.prod-price .old{font-size:12px;color:var(--slate);text-decoration:line-through;margin-left:6px;font-weight:400;}
+.add-btn{background:transparent;border:1px solid rgba(123,79,166,.5);color:var(--violet);font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;cursor:pointer;font-weight:600;transition:all .2s;}
+.add-btn:hover{background:var(--violet);color:#fff;border-color:var(--violet);}
+
+/* ── MISSION SECTION ── */
+.mission{display:grid;grid-template-columns:1fr 1fr;min-height:580px;padding:0;overflow:hidden;}
+.mission-visual{position:relative;overflow:hidden;}
+.mission-visual img{filter:brightness(.5) saturate(.8);}
+.mission-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--plum) 100%),linear-gradient(to top,var(--ink) 0%,transparent 40%);}
+.mission-quote{position:absolute;bottom:48px;left:40px;right:40px;z-index:2;}
+.mission-quote blockquote{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);line-height:1.15;letter-spacing:1px;}
+.mission-content{background:linear-gradient(160deg,var(--plum) 0%,var(--ink2) 100%);display:flex;flex-direction:column;justify-content:center;padding:72px 64px;}
+.mission-content .sec-title{font-size:52px;}
+.mission-content p{font-size:15px;color:rgba(184,191,200,.75);line-height:1.9;margin-bottom:14px;}
+.donate-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);padding:14px 20px;margin:20px 0 32px;}
+.donate-badge .icon{font-size:18px;}
+.donate-badge span{font-size:13px;color:var(--goldLight);font-weight:600;letter-spacing:.3px;}
+
+/* ── SHOP THE VIBE ── */
+.vibe-section{background:var(--ink);padding-bottom:0;}
+.vibe-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;}
+.vibe-scroll{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;}
+.vibe-item{background:var(--ink3);cursor:pointer;}
+.vibe-item:hover .vibe-img img{transform:scale(1.08);}
+.vibe-img{aspect-ratio:.85;overflow:hidden;}
+.vibe-img img{transition:transform .5s;filter:brightness(.8);}
+.vibe-body{padding:14px 16px 18px;}
+.vibe-body h5{font-size:13px;color:var(--white);font-weight:600;margin-bottom:6px;}
+.vibe-body .vp{font-size:14px;font-weight:700;color:var(--white);margin-bottom:10px;}
+.vibe-addbtn{width:100%;background:rgba(123,79,166,.15);border:1px solid rgba(123,79,166,.35);color:var(--violetLight);font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:9px;cursor:pointer;font-weight:600;transition:all .2s;}
+.vibe-addbtn:hover{background:var(--violet);color:#fff;border-color:var(--violet);}
+
+/* ── LOOKBOOK STRIP ── */
+.lookbook{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;overflow:hidden;padding:0;}
+.lbook-cell{position:relative;aspect-ratio:.8;overflow:hidden;cursor:pointer;}
+.lbook-cell img{transition:transform .6s;filter:brightness(.7);}
+.lbook-cell:hover img{transform:scale(1.05);}
+.lbook-cell::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.7) 0%,transparent 60%);}
+.lbook-cta{position:absolute;bottom:28px;left:0;right:0;text-align:center;z-index:2;}
+.lbook-cta h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:2px;margin-bottom:8px;}
+.lbook-cta a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--goldLight);border-bottom:1px solid var(--gold);padding-bottom:2px;}
+
+/* ── REVIEWS ── */
+.reviews-section{background:var(--ink2);}
+.reviews-header{text-align:center;margin-bottom:52px;}
+.review-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:44px;}
+.rstat{background:var(--ink3);padding:32px 24px;text-align:center;}
+.rstat .rn{font-family:'Bebas Neue',sans-serif;font-size:52px;background:linear-gradient(135deg,var(--gold),var(--violetLight));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.rstat .rl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--slate);margin-top:6px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.rev-card{background:var(--ink3);padding:32px;}
+.rev-stars{color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:16px;}
+.rev-text{font-size:14px;color:rgba(184,191,200,.8);line-height:1.8;font-style:italic;margin-bottom:20px;}
+.rev-author{display:flex;align-items:center;gap:12px;}
+.rev-av{width:40px;height:40px;background:linear-gradient(135deg,var(--plumMid),var(--violet));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.rev-name{font-size:13px;font-weight:600;color:var(--white);}
+.rev-tag{font-size:11px;color:var(--violet);}
+
+/* ── WHY US ── */
+.why-section{background:linear-gradient(160deg,var(--plum) 0%,var(--ink) 60%);padding:80px 64px;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:52px;}
+.why-card{background:rgba(255,255,255,.04);border:1px solid rgba(123,79,166,.15);padding:36px 28px;text-align:center;transition:border-color .2s;}
+.why-card:hover{border-color:rgba(123,79,166,.45);}
+.why-icon{font-size:32px;margin-bottom:16px;}
+.why-card h3{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white);letter-spacing:1px;margin-bottom:10px;}
+.why-card p{font-size:13px;color:var(--slate);line-height:1.75;}
+
+/* ── INSTAGRAM ── */
+.insta-section{background:var(--ink);padding-bottom:0;}
+.insta-header{text-align:center;margin-bottom:8px;}
+.insta-handle{text-align:center;margin-bottom:36px;}
+.insta-handle a{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--violetLight);letter-spacing:2px;}
+.insta-handle p{font-size:13px;color:var(--slate);margin-top:4px;}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);}
+.insta-cell{aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative;}
+.insta-cell img{transition:transform .4s;filter:brightness(.75);}
+.insta-cell:hover img{transform:scale(1.1);filter:brightness(.4);}
+.insta-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0;transition:opacity .3s;}
+.insta-cell:hover .insta-overlay{opacity:1;}
+
+/* ── EMAIL ── */
+.email-section{background:var(--ink3);padding:88px 64px;position:relative;overflow:hidden;}
+.email-section::before{content:'JOIN';font-family:'Bebas Neue',sans-serif;font-size:300px;color:rgba(123,79,166,.04);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);letter-spacing:-10px;white-space:nowrap;pointer-events:none;}
+.email-inner{max-width:560px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.email-inner .sec-eyebrow{text-align:center;}
+.email-inner .sec-title{font-size:52px;text-align:center;}
+.email-inner p{font-size:15px;color:var(--slate);margin:12px 0 36px;line-height:1.8;}
+.email-form{display:flex;gap:0;border:1px solid rgba(123,79,166,.4);}
+.email-form input{flex:1;background:transparent;border:none;padding:16px 22px;font-size:14px;color:var(--white);font-family:'Outfit',sans-serif;outline:none;}
+.email-form input::placeholder{color:rgba(138,155,176,.5);}
+.email-form button{background:linear-gradient(135deg,var(--violet),var(--plumMid));color:#fff;border:none;padding:16px 30px;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-weight:700;white-space:nowrap;}
+.email-perks{display:flex;justify-content:center;gap:28px;margin-top:20px;flex-wrap:wrap;}
+.eperk{font-size:11px;color:rgba(138,155,176,.55);letter-spacing:.5px;}
+
+/* ── SIZE GUIDE ── */
+.size-section{background:var(--ink2);}
+.size-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.size-text p{font-size:14px;color:var(--slate);line-height:1.85;margin-bottom:18px;}
+.size-table-wrap{background:var(--ink3);padding:32px;}
+table.st{width:100%;border-collapse:collapse;font-size:13px;}
+table.st th{text-align:left;padding:10px 14px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--violet);border-bottom:1px solid var(--border);}
+table.st td{padding:11px 14px;color:var(--ash);border-bottom:1px solid rgba(255,255,255,.04);}
+table.st tr:last-child td{border-bottom:none;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:72px 64px 32px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:4px;background:linear-gradient(135deg,var(--white),var(--ash));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;margin-bottom:14px;}
+.footer-brand p{font-size:13px;color:rgba(138,155,176,.6);line-height:1.85;max-width:240px;margin-bottom:18px;}
+.footer-brand .cause{font-size:12px;color:var(--goldLight);font-weight:600;}
+.footer-social{display:flex;gap:10px;margin-top:18px;}
+.fsoc{width:36px;height:36px;background:rgba(123,79,166,.15);border:1px solid rgba(123,79,166,.25);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--violetLight);transition:all .2s;cursor:pointer;}
+.fsoc:hover{background:var(--violet);border-color:var(--violet);color:#fff;}
+.footer-col h4{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--violet);font-weight:700;margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.footer-col a{font-size:13px;color:rgba(138,155,176,.6);transition:color .2s;}
+.footer-col a:hover{color:var(--violetLight);}
+.footer-payments{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;}
+.pay{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:4px 10px;font-size:10px;color:rgba(138,155,176,.5);letter-spacing:.5px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(138,155,176,.35);}
+
+/* ── CHAT FAB ── */
+.fab{position:fixed;bottom:32px;right:32px;background:linear-gradient(135deg,var(--violet),var(--plumMid));color:#fff;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;z-index:999;clip-path:polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);box-shadow:0 8px 32px rgba(123,79,166,.5);transition:transform .2s;}
+.fab:hover{transform:scale(1.1);}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">FREE SHIPPING SITEWIDE &nbsp;·&nbsp; <span>USE CODE WARZONE10 FOR 10% OFF</span> &nbsp;·&nbsp; $2 FROM EVERY SALE GOES TO MHMR & VA CLINICS</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">WARZONE</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Hoodies</a></li>
+    <li><a href="#">Sweatpants</a></li>
+    <li><a href="#">Tees</a></li>
+    <li><a href="#">Denim</a></li>
+    <li><a href="#">Our Mission</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-ico">🔍</span>
+    <span class="nav-ico">♡</span>
+    <button class="nav-bag">BAG (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <p class="hero-tag">Streetwear With Purpose</p>
+    <h1>WEAR<br/>THE <span class="accent">FIGHT.</span></h1>
+    <p class="hero-desc">Clothing for those who've faced the darkness and kept going. Every piece carries a message. Every purchase funds mental health support.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Shop Collection</button>
+      <button class="btn-outline">Our Mission</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">500+</div><div class="lbl">Lives Supported</div></div>
+      <div class="hstat"><div class="num">$2</div><div class="lbl">Per Sale Donated</div></div>
+      <div class="hstat"><div class="num">4.9★</div><div class="lbl">Customer Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://picsum.photos/seed/wz-hero/900/1000" alt="Hero"/>
+    <div class="hero-float">
+      <div class="hf-tag">🔥 New Drop</div>
+      <strong>Acid Wash Oversize Tee</strong>
+      <span>$42.90 — Shop Now →</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item"><span class="trust-icon">🚚</span><b>Free Shipping</b> Sitewide</div>
+  <div class="trust-item"><span class="trust-icon">↩️</span><b>30-Day</b> Easy Returns</div>
+  <div class="trust-item"><span class="trust-icon">💚</span><b>$2/Sale</b> to MHMR & VA</div>
+  <div class="trust-item"><span class="trust-icon">🔒</span><b>Secure</b> Checkout</div>
+  <div class="trust-item"><span class="trust-icon">💳</span><b>Buy Now,</b> Pay Later</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="cat-section">
+  <p class="sec-eyebrow">Browse by style</p>
+  <h2 class="sec-title">SHOP THE COLLECTION</h2>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-img"><img src="https://picsum.photos/seed/wz-hoodie-big/700/520" alt="Hoodies"/></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><h3>HOODIES</h3><a href="#">Shop Hoodies →</a></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img"><img src="https://picsum.photos/seed/wz-tee/400/260" alt="Tees"/></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><h3>TEES</h3><a href="#">Shop Tees →</a></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img"><img src="https://picsum.photos/seed/wz-sweat/400/260" alt="Sweatpants"/></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><h3>SWEATPANTS</h3><a href="#">Shop →</a></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img"><img src="https://picsum.photos/seed/wz-denim/400/260" alt="Denim"/></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><h3>DENIM</h3><a href="#">Shop →</a></div>
+    </div>
+    <div class="cat-card" style="grid-column:2/span 2;">
+      <div class="cat-img" style="height:258px;"><img src="https://picsum.photos/seed/wz-sweatshirt/700/260" alt="Sweatshirts"/></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><h3>SWEATSHIRTS</h3><a href="#">Shop Sweatshirts →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="arrivals">
+  <div class="arrivals-top">
+    <div>
+      <p class="sec-eyebrow">Just Dropped</p>
+      <h2 class="sec-title">NEW ARRIVALS</h2>
+    </div>
+    <a class="view-all" href="#">View All Products</a>
+  </div>
+  <div class="product-grid">
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://picsum.photos/seed/wz-p1/500/667" alt="Acid Wash Tee"/>
+        <span class="prod-badge badge-new">NEW</span>
+      </div>
+      <div class="prod-info">
+        <h4>Acid Wash Oversize Long Sleeve T-Shirt</h4>
+        <div class="prod-sizes"><span class="sz">S</span><span class="sz">M</span><span class="sz">L</span><span class="sz">XL</span><span class="sz">XXL</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$42.90</div>
+          <button class="add-btn">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://picsum.photos/seed/wz-p2/500/667" alt="Polo Shirt"/>
+        <span class="prod-badge badge-hot">HOT</span>
+      </div>
+      <div class="prod-info">
+        <h4>Contrast Collar Short-Sleeve Polo Shirt</h4>
+        <div class="prod-sizes"><span class="sz">S</span><span class="sz">M</span><span class="sz">L</span><span class="sz">XL</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$42.94</div>
+          <button class="add-btn">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://picsum.photos/seed/wz-p3/500/667" alt="Essential Tee"/>
+        <span class="prod-badge badge-low">3 LEFT</span>
+      </div>
+      <div class="prod-info">
+        <h4>Essential Cotton T-Shirt</h4>
+        <div class="prod-sizes"><span class="sz">M</span><span class="sz">L</span><span class="sz">XL</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$28.94</div>
+          <button class="add-btn">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="https://picsum.photos/seed/wz-p4/500/667" alt="Zip Hoodie"/>
+        <span class="prod-badge badge-new">NEW</span>
+      </div>
+      <div class="prod-info">
+        <h4>Essential Fleece Zip-Through Hoodie</h4>
+        <div class="prod-sizes"><span class="sz">S</span><span class="sz">M</span><span class="sz">L</span><span class="sz">XL</span><span class="sz">XXL</span></div>
+        <div class="prod-footer">
+          <div class="prod-price">$64.96</div>
+          <button class="add-btn">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-visual">
+    <img src="https://picsum.photos/seed/wz-mission/800/580" alt="Mission"/>
+    <div class="mission-quote">
+      <blockquote>"WE EXIST FOR THE ONES FIGHTING SILENT BATTLES."</blockquote>
+    </div>
+  </div>
+  <div class="mission-content">
+    <p class="sec-eyebrow">Our Purpose</p>
+    <h2 class="sec-title">THIS ISN'T JUST CLOTHING.</h2>
+    <p>This is a movement. A reminder that no one is alone, that every life has value, and that even in the darkest moments, there is still a reason to keep going.</p>
+    <p>We know the darkness. We've felt the heartbreak of losing people we love to this fight. That loss fuels everything we create.</p>
+    <div class="donate-badge">
+      <span class="icon">💚</span>
+      <span>$2 from every sale goes directly to local MHMR & VA clinics</span>
+    </div>
+    <button class="btn-primary">Read Our Full Story</button>
+  </div>
+</section>
+
+<!-- SHOP THE VIBE -->
+<section class="vibe-section">
+  <div class="vibe-top">
+    <div>
+      <p class="sec-eyebrow">Everyday Essentials</p>
+      <h2 class="sec-title">SHOP THE VIBE</h2>
+    </div>
+    <a class="view-all" href="#">View All</a>
+  </div>
+  <div class="vibe-scroll">
+    <div class="vibe-item">
+      <div class="vibe-img"><img src="https://picsum.photos/seed/wz-v1/400/480" alt="Item 1"/></div>
+      <div class="vibe-body"><h5>Graphic Hoodie — Black</h5><div class="vp">$58.00</div><button class="vibe-addbtn">Add to Bag</button></div>
+    </div>
+    <div class="vibe-item">
+      <div class="vibe-img"><img src="https://picsum.photos/seed/wz-v2/400/480" alt="Item 2"/></div>
+      <div class="vibe-body"><h5>Cargo Sweatpants</h5><div class="vp">$52.00</div><button class="vibe-addbtn">Add to Bag</button></div>
+    </div>
+    <div class="vibe-item">
+      <div class="vibe-img"><img src="https://picsum.photos/seed/wz-v3/400/480" alt="Item 3"/></div>
+      <div class="vibe-body"><h5>Washed Crewneck</h5><div class="vp">$44.00</div><button class="vibe-addbtn">Add to Bag</button></div>
+    </div>
+    <div class="vibe-item">
+      <div class="vibe-img"><img src="https://picsum.photos/seed/wz-v4/400/480" alt="Item 4"/></div>
+      <div class="vibe-body"><h5>Slim Denim — Dark Wash</h5><div class="vp">$68.00</div><button class="vibe-addbtn">Add to Bag</button></div>
+    </div>
+    <div class="vibe-item">
+      <div class="vibe-img"><img src="https://picsum.photos/seed/wz-v5/400/480" alt="Item 5"/></div>
+      <div class="vibe-body"><h5>Oversized Tee — Vintage</h5><div class="vp">$36.00</div><button class="vibe-addbtn">Add to Bag</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK STRIP -->
+<div class="lookbook">
+  <div class="lbook-cell">
+    <img src="https://picsum.photos/seed/wz-look1/600/750" alt="Lookbook 1"/>
+    <div class="lbook-cta"><h3>HOODIES</h3><a href="#">Shop Now</a></div>
+  </div>
+  <div class="lbook-cell">
+    <img src="https://picsum.photos/seed/wz-look2/600/750" alt="Lookbook 2"/>
+    <div class="lbook-cta"><h3>DENIM</h3><a href="#">Shop Now</a></div>
+  </div>
+  <div class="lbook-cell">
+    <img src="https://picsum.photos/seed/wz-look3/600/750" alt="Lookbook 3"/>
+    <div class="lbook-cta"><h3>COMPLETE LOOKS</h3><a href="#">Shop Now</a></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <p class="sec-eyebrow">Community Love</p>
+    <h2 class="sec-title">REAL PEOPLE. REAL IMPACT.</h2>
+  </div>
+  <div class="review-stats">
+    <div class="rstat"><div class="rn">4.9</div><div class="rl">Average Rating</div></div>
+    <div class="rstat"><div class="rn">500+</div><div class="rl">Happy Customers</div></div>
+    <div class="rstat"><div class="rn">$2K+</div><div class="rl">Donated to Clinics</div></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"This brand actually means something. The hoodie quality is insane and knowing my purchase went toward mental health support made it even more worth it."</p>
+      <div class="rev-author"><div class="rev-av">MT</div><div><div class="rev-name">Marcus T.</div><div class="rev-tag">Verified Veteran</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Wore my Warzone tee out and had three people stop me to ask where I got it. The mission behind this brand is what made me buy — and I won't stop."</p>
+      <div class="rev-author"><div class="rev-av">DR</div><div><div class="rev-name">Destiny R.</div><div class="rev-tag">Repeat Customer</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Lost my brother to the fight this brand talks about. Wearing Warzone is my way of carrying him forward. The quality is great. The cause is everything."</p>
+      <div class="rev-author"><div class="rev-av">JK</div><div><div class="rev-name">James K.</div><div class="rev-tag">Verified Customer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <p class="sec-eyebrow">Why Shop Warzone</p>
+  <h2 class="sec-title">4 REASONS TO LOVE US</h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🚚</div><h3>FREE SHIPPING</h3><p>Free shipping on every single order — no minimum spend, no fine print.</p></div>
+    <div class="why-card"><div class="why-icon">↩️</div><h3>EASY RETURNS</h3><p>30-day hassle-free return window. Shop with full confidence every time.</p></div>
+    <div class="why-card"><div class="why-icon">💚</div><h3>CAUSE-DRIVEN</h3><p>$2 from every purchase goes directly to MHMR & VA mental health clinics.</p></div>
+    <div class="why-card"><div class="why-icon">💳</div><h3>BUY NOW PAY LATER</h3><p>0% interest installments, no extra charges. Powered by Shop Pay.</p></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta-section">
+  <div class="insta-header">
+    <p class="sec-eyebrow" style="text-align:center">Follow the Movement</p>
+  </div>
+  <div class="insta-handle">
+    <a href="#">@WARZONESTREETWEAR</a>
+    <p>Tag us in your fit for a chance to be featured</p>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig1/300/300" alt="IG 1"/><div class="insta-overlay">📸</div></div>
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig2/300/300" alt="IG 2"/><div class="insta-overlay">📸</div></div>
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig3/300/300" alt="IG 3"/><div class="insta-overlay">📸</div></div>
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig4/300/300" alt="IG 4"/><div class="insta-overlay">📸</div></div>
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig5/300/300" alt="IG 5"/><div class="insta-overlay">📸</div></div>
+    <div class="insta-cell"><img src="https://picsum.photos/seed/wz-ig6/300/300" alt="IG 6"/><div class="insta-overlay">📸</div></div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section class="size-section">
+  <div class="size-inner">
+    <div class="size-text">
+      <p class="sec-eyebrow">Get The Right Fit</p>
+      <h2 class="sec-title">SIZE GUIDE</h2>
+      <p>Our pieces are cut for a bold, streetwear silhouette. When in doubt, size up for that oversized look — or reach out and we'll help you pick the perfect fit.</p>
+      <p>All measurements are in inches. Our team is always available to help you choose.</p>
+      <button class="btn-primary" style="margin-top:16px">Chat About Sizing</button>
+    </div>
+    <div class="size-table-wrap">
+      <table class="st">
+        <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Length</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>36–38"</td><td>28–30"</td><td>27"</td></tr>
+          <tr><td>M</td><td>38–40"</td><td>30–32"</td><td>28"</td></tr>
+          <tr><td>L</td><td>40–42"</td><td>32–34"</td><td>29"</td></tr>
+          <tr><td>XL</td><td>42–44"</td><td>34–36"</td><td>30"</td></tr>
+          <tr><td>XXL</td><td>44–46"</td><td>36–38"</td><td>31"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CAPTURE -->
+<section class="email-section">
+  <div class="email-inner">
+    <p class="sec-eyebrow">Join The Movement</p>
+    <h2 class="sec-title">GET 10% OFF YOUR FIRST ORDER</h2>
+    <p>Early access to new drops, exclusive discounts, and updates on how your purchases are making a real difference.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Enter your email address"/>
+      <button>Join Now</button>
+    </div>
+    <div class="email-perks">
+      <span class="eperk">No spam, ever</span>
+      <span class="eperk">·</span>
+      <span class="eperk">Unsubscribe anytime</span>
+      <span class="eperk">·</span>
+      <span class="eperk">Members-only drops</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">WARZONE</div>
+      <p>Streetwear for the ones still fighting. Cause-driven fashion that supports mental health and our veteran community.</p>
+      <div class="cause">💚 $2 from every sale goes to MHMR & VA clinics</div>
+      <div class="footer-social">
+        <div class="fsoc">f</div>
+        <div class="fsoc">ig</div>
+        <div class="fsoc">tt</div>
+        <div class="fsoc">tw</div>
+      </div>
+      <div class="footer-payments">
+        <span class="pay">Visa</span>
+        <span class="pay">Mastercard</span>
+        <span class="pay">Shop Pay</span>
+        <span class="pay">PayPal</span>
+        <span class="pay">Apple Pay</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Sweatpants</a></li>
+        <li><a href="#">Sweatshirts</a></li>
+        <li><a href="#">Denim Jeans</a></li>
+        <li><a href="#">Tees</a></li>
+        <li><a href="#">Shop All</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">The Cause</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Warzone Streetwear. All rights reserved. Powered by Shopify.</span>
+    <span>Built for the ones still fighting.</span>
+  </div>
+</footer>
+
+<div class="fab">💬</div>
+
+</body>
+</html>
